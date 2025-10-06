@@ -31,11 +31,10 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
           isDark ? "text-white" : "text-black"
         }`}
       >
-        <div className="flex-shrink-0">
+        <Link href={"/"} className="flex-shrink-0 cursor-pointer">
           <WhipsawLogo color={isDark ? "black" : "white"} />
-        </div>
+        </Link>
 
-        {/* Desktop Navigation */}
         <div className="hidden lg:flex flex-row items-center space-x-4 xl:space-x-6">
           <ul className="flex space-x-6 xl:space-x-8 text-[14px]">
             {navItems.map((item, idx) => (

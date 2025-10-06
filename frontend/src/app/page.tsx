@@ -12,16 +12,15 @@ export default function Home() {
     <div className="min-h-screen bg-black flex flex-col">
       <Navbar />
 
-      <section className="flex px-6 sm:px-10 md:pl-20 lg:pl-36 flex-1">
-        <h1 className="flex flex-col justify-start text-white font-medium my-12 sm:my-16 md:my-20 leading-tight">
-          <span className="block font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[112px]">
-            Design & build what
-          </span>
-          <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[112px] mt-2">
-            others only imagine
-          </span>
-        </h1>
-      </section>
+        <section className="flex justify-start items-start px-6 sm:px-10 md:pl-20 lg:pl-36 flex-1 my-20">
+            <div className="p-8 sm:p-10 max-w-4xl">
+              <h1 className="text-white font-medium leading-tight">
+                  <span className="block font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[112px]">
+                    Design & build what others only imagine
+                  </span>
+              </h1>
+            </div>
+        </section>
 
       <HeroVideo />
 
@@ -41,10 +40,6 @@ export default function Home() {
         <Products />
       </section>
 
-      {/* gradient transition into emerald section */}
-      {/* <div className="h-32 bg-gradient-to-b from-black to-oklch(37.8% 0.077 168.94)" /> */}
-
-      {/* animated emerald section */}
       <EmeraldSection />
 
       <PartnersSection />
