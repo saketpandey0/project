@@ -6,6 +6,20 @@
 :root {
     background-color: black;
 }
+
+@theme {
+  --animate-marquee: marquee 10s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
 @layer base {
   body {
     font-family: "Instrument Sans", sans-serif;
