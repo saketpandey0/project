@@ -27,24 +27,19 @@ const limiter = rateLimit({
 });
 app.use(limiter);
 
-// Body parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/blog', blogRoutes);
 app.use('/api/contact', contactRoutes);
 
-// Health check
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
-// Error handling
 app.use(errorHandler);
 
-// Database connection
 mongoose.connect(process.env.MONGODB_URI as string)
     .then(() => {
         console.log('MongoDB connected successfully');

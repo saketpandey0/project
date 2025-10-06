@@ -1,10 +1,10 @@
-import { Navbar } from "@/components/navbar"
+import { Navbar } from "@/components/layout/Navbar"
 import HeroVideo from "@/components/heroVideo"
 import Products from "@/components/products"
 import EmeraldSection from "@/components/offering"
 import Blog from "@/components/blog"
 import PartnersSection from "@/components/partnerSection"
-import Footer from "@/components/footer"
+import Footer from "@/components/layout/Footer"
 
 
 export default function Home() {

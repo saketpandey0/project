@@ -1,6 +1,6 @@
 'use client';
 
-import {Navbar} from "@/components/navbar";
+import {Navbar} from "@/components/layout/Navbar";
 import HeroVideo from "@/components/heroVideo";
 import {useRef} from "react";
 import { motion, useScroll, useTransform } from 'motion/react';

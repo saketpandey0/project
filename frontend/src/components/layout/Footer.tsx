@@ -1,5 +1,5 @@
 import { Instagram, Linkedin, Youtube } from 'lucide-react';
-import { WhipsawIcon } from './whipsawIcon';
+import { WhipsawIcon } from '../whipsawIcon';
 
 export default function Footer() {
   return (
