@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
                 </div>
 
                 {error && (
-                    <div className="p-4 bg-red-900/20 border border-red-500 rounded-lg text-red-400 text-sm">
+                    <div className="p-4 bg-red-900/20 border border-neutral-500 rounded-lg text-red-400 text-sm">
                         {error}
                     </div>
                 )}
