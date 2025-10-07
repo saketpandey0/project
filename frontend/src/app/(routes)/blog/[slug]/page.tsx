@@ -5,8 +5,8 @@ import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Calendar, User, Clock, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import { Navbar } from '@/components/navbar';
-import Footer from '@/components/footer';
+import { Navbar } from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
 import { Badge } from '@/components/ui/badge';
 
 interface BlogPost {

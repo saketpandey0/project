@@ -1,193 +1,172 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, Mail, Phone, MapPin } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { Navbar } from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer"
 
-export default function ContactPage() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: ''
-    });
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-    const [errorMessage, setErrorMessage] = useState('');
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setStatus('loading');
-        setErrorMessage('');
+export default function ContactSection() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
+  const [errorMessage, setErrorMessage] = useState("");
 
-        if (!formData.name || !formData.email || !formData.message) {
-            setStatus('error');
-            setErrorMessage('Please fill in all fields');
-            return;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    setErrorMessage("");
+
+    if (!formData.name || !formData.email || !formData.message) {
+      setStatus("error");
+      setErrorMessage("Please fill in all required fields.");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/contact`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
         }
+      );
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(formData.email)) {
-            setStatus('error');
-            setErrorMessage('Please enter a valid email address');
-            return;
-        }
-        try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/contact`, {
-                method: 'POST',
-                headers: {
-                'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            });
+      if (!response.ok) throw new Error("Failed to send message");
 
-            if (!response.ok) {
-                throw new Error('Failed to send message');
-            }
-
-            setStatus('success');
-            setFormData({ name: '', email: '', message: '' });
-
-            setTimeout(() => setStatus('idle'), 5000);
-        } catch (error) {
-            setStatus('error');
-            setErrorMessage('Failed to send message. Please try again.');
-        }
-    };
+      setStatus("success");
+      setFormData({ name: "",  email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage("Failed to send message. Please try again.");
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-black">
-        <Navbar />
+    <div className="bg-white">
+        <Navbar theme="dark" />
+        <section className="w-full text-black py-20 md:py-28 px-6 sm:px-10 md:px-20 lg:px-32">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-16 md:gap-24">
+            <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="flex-1"
+            >
+            <h2 className="text-5xl sm:text-6xl md:text-7xl font-semibold mb-8 leading-tight">
+                Create the <br /> future. <br /> Contact us.
+            </h2>
+            <p className="text-gray-700 text-lg leading-relaxed">
+                Get in touch to share your product challenge and we’ll reach out to
+                schedule an intro call.
+            </p>
+            </motion.div>
 
-        <div className="container mx-auto px-6 sm:px-10 md:px-20 lg:px-36 py-20 md:py-32">
-            <div className="grid md:grid-cols-2 gap-12 md:gap-16">
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-6">
-                        Let's start a conversation
-                    </h1>
-                    <p className="text-gray-400 text-lg mb-12">
-                        Have a project in mind? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-                    </p>
-
-                    <div className="space-y-6">
-                        <div className="flex items-start gap-4">
-                            <Mail className="w-6 h-6 text-emerald-500 mt-1" />
-                            <div>
-                            <h3 className="text-white font-medium mb-1">Email</h3>
-                            <a href="mailto:hello@whipsaw.com" className="text-gray-400 hover:text-white transition">
-                                hello@whipsaw.com
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                        <Phone className="w-6 h-6 text-emerald-500 mt-1" />
-                        <div>
-                            <h3 className="text-white font-medium mb-1">Phone</h3>
-                            <a href="tel:+15551234567" className="text-gray-400 hover:text-white transition">
-                                +1 (555) 123-4567
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                        <MapPin className="w-6 h-6 text-emerald-500 mt-1" />
-                        <div>
-                            <h3 className="text-white font-medium mb-1">Office</h3>
-                            <p className="text-gray-400">
-                                123 Design Street<br />
-                                San Francisco, CA 94102
-                            </p>
-                        </div>
-                    </div>
-                    </div>
-                </motion.div>
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                        <label htmlFor="name" className="block text-white font-medium mb-2">
-                        Name *
-                        </label>
-                        <input
-                            type="text"
-                            id="name"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition"
-                            placeholder="Your name"
-                            required
-                        />
-                    </div>
-
-                    <div>
-                        <label htmlFor="email" className="block text-white font-medium mb-2">
-                        Email *
-                        </label>
-                        <input
-                            type="email"
-                            id="email"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition"
-                            placeholder="your@email.com"
-                            required
-                        />
-                    </div>
-
-                    <div>
-                        <label htmlFor="message" className="block text-white font-medium mb-2">
-                        Message *
-                        </label>
-                        <textarea
-                            id="message"
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            rows={6}
-                            className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition resize-none"
-                            placeholder="Tell us about your project..."
-                            required
-                        />
-                    </div>
-
-                    {status === 'error' && (
-                        <div className="p-4 bg-red-900/20 border border-red-500 rounded-lg text-red-400">
-                        {errorMessage}
-                        </div>
-                    )}
-
-                    {status === 'success' && (
-                        <div className="p-4 bg-emerald-900/20 border border-emerald-500 rounded-lg text-emerald-400">
-                        Message sent successfully! We'll get back to you soon.
-                        </div>
-                    )}
-
-                    <button
-                        type="submit"
-                        disabled={status === 'loading'}
-                        className="w-full bg-white text-black py-3 px-6 rounded-full font-medium hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    >
-                        {status === 'loading' ? (
-                        'Sending...'
-                        ) : (
-                        <>
-                            Send Message
-                            <Send className="w-4 h-4" />
-                        </>
-                        )}
-                    </button>
-                    </form>
-                </motion.div>
+            <motion.form
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="flex-1 w-full max-w-xl space-y-8"
+            >
+            <div>
+                <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                }
+                className="w-full border-b border-black focus:border-gray-600 focus:outline-none py-2 text-lg"
+                placeholder="Name*"
+                />
             </div>
+
+            <div>
+                <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                }
+                className="w-full border-b border-black focus:border-gray-600 focus:outline-none py-2 text-lg"
+                placeholder="Email Address*"
+                />
+            </div>
+
+            <div>
+                <textarea
+                id="message"
+                name="message"
+                required
+                rows={3}
+                value={formData.message}
+                onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                }
+                className="w-full border-b border-black focus:border-gray-600 focus:outline-none py-2 text-lg resize-none"
+                placeholder="Message*"
+                />
+            </div>
+
+            {status === "error" && (
+                <div className="p-3 border border-red-400 rounded-lg text-red-500 bg-red-50 text-sm">
+                {errorMessage}
+                </div>
+            )}
+
+            {status === "success" && (
+                <div className="p-3 border border-green-400 rounded-lg text-green-600 bg-green-50 text-sm">
+                Message sent successfully! We’ll get back to you soon.
+                </div>
+            )}
+
+            <p className="text-gray-500 text-sm">
+                By submitting, you agree to Whipsaw’s{" "}
+                <Link
+                href="#"
+                className="underline hover:text-black transition-colors"
+                >
+                Privacy Policy
+                </Link>
+                .
+            </p>
+
+            <button
+                type="submit"
+                disabled={status === "loading"}
+                className="bg-black text-white rounded-full px-10 py-3 text-lg font-medium hover:bg-gray-900 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                {status === "loading" ? "Sending..." : "Submit"}
+            </button>
+            </motion.form>
         </div>
-        <Footer />
+        </section>
+        <Footer></Footer>
     </div>
   );
 }

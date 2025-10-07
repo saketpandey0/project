@@ -1,5 +1,6 @@
 import { Instagram, Linkedin, Youtube } from 'lucide-react';
 import { WhipsawIcon } from '../whipsawIcon';
+import Link from 'next/link';
 
 export default function Footer() {
   return (
@@ -16,9 +17,9 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 pt-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-            <div className="md:col-span-2">
+            <Link href={"/admin/dashboard"} className="md:col-span-2 cursor-pointer">
               <WhipsawIcon/>
-            </div>
+            </Link>
 
             <nav className="md:col-span-4 grid grid-cols-2 gap-8">
               <div className="space-y-4">

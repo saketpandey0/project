@@ -2,19 +2,16 @@ import { Request, Response, NextFunction } from 'express';
 import jwt, { SignOptions } from 'jsonwebtoken';
 import User from '../models/User';
 
+
 const generateToken = (id: string): string => {
-    const secret = process.env.JWT_SECRET;
-    if (!secret) {
-        throw new Error('JWT_SECRET is not defined');
-    }
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET not defined');
+  }
 
-    const expiresInValue = process.env.JWT_EXPIRE
-        ? parseInt(process.env.JWT_EXPIRE, 10)
-        : 7 * 24 * 60 * 60;
-
-    const options: SignOptions = { expiresIn: expiresInValue };
-    return jwt.sign({ id }, secret, options);
+  return jwt.sign({ id }, secret);
 };
+
 
 export const register = async (req: Request, res: Response, next: NextFunction) => {
     try {

@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import Blog from '../models/Blog';
+import { blogSchema } from '../validation/blogValidation';
 
 export const getAllBlogs = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -50,16 +51,28 @@ export const getBlogBySlug = async (req: Request, res: Response, next: NextFunct
 };
 
 export const createBlog = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        const blog = await Blog.create(req.body);
-        
-        res.status(201).json({
-            success: true,
-            data: blog
-        });
-    } catch (error) {
-        next(error);
+  try {
+    console.log('Incoming Request Body:', req.body);
+
+    const parsed = blogSchema.safeParse(req.body);
+    console.log('Validation Result:', parsed);
+    if (!parsed.success) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+      });
     }
+
+    const blog = await Blog.create(parsed.data);
+    console.log('Created Blog:', blog);
+
+    res.status(201).json({
+      success: true,
+      data: blog
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 export const updateBlog = async (req: Request, res: Response, next: NextFunction) => {

@@ -7,10 +7,16 @@ import { Menu, X } from "lucide-react"
 
 interface NavbarProps {
   theme?: "light" | "dark"
+  onLogout?: () => void
 }
 
-export const Navbar = ({ theme = "light" }: NavbarProps) => {
+export const Navbar = ({ theme = "light", onLogout }: NavbarProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const user = typeof window !== "undefined" ? localStorage.getItem("user") : null
+  const parsedUser = user ? JSON.parse(user) : null
+
+  const showLogoutButton = parsedUser && parsedUser.role === "admin"
 
   const navItems = [
     { name: "Work", link: "/work" },
@@ -27,9 +33,8 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
       <motion.nav
         initial={false}
         transition={{ duration: 0.3 }}
-        className={`w-full z-50 flex items-center justify-between px-4 sm:px-6 py-4 backdrop-blur-md ${
-          isDark ? "text-white" : "text-black"
-        }`}
+        className={`w-full z-50 flex items-center justify-between px-4 sm:px-6 py-4 backdrop-blur-md ${isDark ? "text-white" : "text-black"
+          }`}
       >
         <Link href={"/"} className="flex-shrink-0 cursor-pointer">
           <WhipsawLogo color={isDark ? "black" : "white"} />
@@ -39,9 +44,8 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
           <ul className="flex space-x-6 xl:space-x-8 text-[14px]">
             {navItems.map((item, idx) => (
               <Link
-                className={`relative px-2 xl:px-4 py-1 text-[14px] xl:text-[16px] font-light transition-colors ${
-                  isDark ? "text-neutral-800 hover:text-gray-500" : "text-neutral-200 hover:text-neutral-600"
-                }`}
+                className={`relative px-2 xl:px-4 py-1 text-[14px] xl:text-[16px] font-light transition-colors ${isDark ? "text-neutral-800 hover:text-gray-500" : "text-neutral-200 hover:text-neutral-600"
+                  }`}
                 href={item.link}
                 key={idx}
               >
@@ -50,13 +54,23 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
             ))}
           </ul>
 
-          <div
-            className={`rounded-full text-[14px] xl:text-[16px] shadow-2xl px-4 xl:px-5 py-2 cursor-pointer transition whitespace-nowrap ${
-              isDark ? "bg-black text-white hover:text-neutral-800" : "bg-white text-black hover:text-gray-400"
-            }`}
-          >
-            Get in touch
-          </div>
+          {showLogoutButton ? (
+            <button
+              onClick={onLogout}
+              className={`rounded-full text-[14px] xl:text-[16px] shadow-2xl px-4 xl:px-5 py-2 cursor-pointer transition whitespace-nowrap ${isDark ? "bg-black text-white hover:text-neutral-400" : "bg-white text-black hover:text-gray-400"
+                }`}
+            >
+              Logout
+            </button>
+          ) : (
+            <Link
+                href="/contact"
+                className={`rounded-full text-[14px] xl:text-[16px] shadow-2xl px-4 xl:px-5 py-2 cursor-pointer transition whitespace-nowrap ${isDark ? "bg-black text-white hover:text-neutral-800" : "bg-white text-black hover:text-gray-400"
+                  }`}
+              >
+              Get in touch
+            </Link>
+          )}
         </div>
 
         <button
@@ -86,18 +100,16 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
                 <Link
                   key={idx}
                   href={item.link}
-                  className={`block py-2 text-[16px] font-light transition-colors ${
-                    isDark ? "text-neutral-800 hover:text-gray-500" : "text-neutral-200 hover:text-neutral-600"
-                  }`}
+                  className={`block py-2 text-[16px] font-light transition-colors ${isDark ? "text-neutral-800 hover:text-gray-500" : "text-neutral-200 hover:text-neutral-600"
+                    }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
               <div
-                className={`rounded-full text-[16px] text-center shadow-2xl px-5 py-2 cursor-pointer transition ${
-                  isDark ? "bg-black text-white hover:text-neutral-800" : "bg-white text-black hover:text-gray-400"
-                }`}
+                className={`rounded-full text-[16px] text-center shadow-2xl px-5 py-2 cursor-pointer transition ${isDark ? "bg-black text-white hover:text-neutral-800" : "bg-white text-black hover:text-gray-400"
+                  }`}
               >
                 Get in touch
               </div>

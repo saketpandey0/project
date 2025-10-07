@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function AdminLoginPage() {
     const router = useRouter();
@@ -20,14 +21,15 @@ export default function AdminLoginPage() {
         setError('');
 
     try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+        console.log(formData);
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
             method: 'POST',
             headers: {
             'Content-Type': 'application/json',
             },
             body: JSON.stringify(formData),
         });
-
+        console.log(response);
         const data = await response.json();
 
         if (data.success) {
@@ -45,7 +47,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+    <div className="min-h-screen bg-emerald-500/10 flex items-center justify-center px-4">
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
