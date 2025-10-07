@@ -1,11 +1,12 @@
 import { Navbar } from "@/components/layout/Navbar"
-import HeroVideo from "@/components/heroVideo"
+import HeroVideo from "@/components/home/heroVideo"
 import Products from "@/components/products"
-import EmeraldSection from "@/components/offering"
+import EmeraldSection from "@/components/home/offering"
 import Blog from "@/components/blog"
-import PartnersSection from "@/components/partnerSection"
+import PartnersSection from "@/components/home/partnerSection"
 import Footer from "@/components/layout/Footer"
-
+import {ScrollBackground} from "@/components/home/scrollBackground"
+import {Section} from "@/components/home/section"
 
 export default function Home() {
   return (
@@ -39,8 +40,11 @@ export default function Home() {
       <section className="flex flex-col px-6 sm:px-10 md:pl-20 lg:pl-36 flex-1">
         <Products />
       </section>
-
-      <EmeraldSection />
+      <ScrollBackground>
+        <Section>
+          <EmeraldSection />
+        </Section>
+      </ScrollBackground>
 
       <PartnersSection />
 

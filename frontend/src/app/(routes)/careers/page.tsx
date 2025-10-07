@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { HoverCarousel } from "@/components/hoverCarousel";
-import ValueGrid from "@/components/valueGrid";
+import { HoverCarousel } from "@/components/home/hoverCarousel";
+import ValueGrid from "@/components/home/valueGrid";
 import BenefitsSection from "@/components/Benifits";
 
 const Careers = () => {

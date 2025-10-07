@@ -28,7 +28,7 @@ export default function BlogEditor({ blog, onClose }: BlogEditorProps) {
       const token = localStorage.getItem("token");
       console.log(token);
       const url = blog
-        ? `${process.env.NEXT_PUBLIC_API_URL}/api/blog`
+        ? `${process.env.NEXT_PUBLIC_API_URL}/api/blog/${blog._id}`
         : `${process.env.NEXT_PUBLIC_API_URL}/api/blog`;
       const response = await fetch(url, {
         method: blog ? "PUT" : "POST",

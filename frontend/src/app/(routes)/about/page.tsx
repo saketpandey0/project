@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { HoverCarousel } from "@/components/hoverCarousel";
+import { HoverCarousel } from "@/components/home/hoverCarousel";
 import Footer from "@/components/layout/Footer"
 
 const About = () => {

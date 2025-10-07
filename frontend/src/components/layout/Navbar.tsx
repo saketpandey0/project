@@ -4,13 +4,15 @@ import { motion, AnimatePresence } from "motion/react"
 import { useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import {useRouter} from "next/navigation"
 
 interface NavbarProps {
   theme?: "light" | "dark"
-  onLogout?: () => void
 }
 
-export const Navbar = ({ theme = "light", onLogout }: NavbarProps) => {
+export const Navbar = ({ theme = "light" }: NavbarProps) => {
+  const router = useRouter();
+  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const user = typeof window !== "undefined" ? localStorage.getItem("user") : null
@@ -27,6 +29,12 @@ export const Navbar = ({ theme = "light", onLogout }: NavbarProps) => {
   ]
 
   const isDark = theme === "dark"
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/");
+  };
 
   return (
     <div className="w-full px-4 sm:px-6 md:px-10 lg:px-20 py-2">
@@ -56,7 +64,7 @@ export const Navbar = ({ theme = "light", onLogout }: NavbarProps) => {
 
           {showLogoutButton ? (
             <button
-              onClick={onLogout}
+              onClick={handleLogout}
               className={`rounded-full text-[14px] xl:text-[16px] shadow-2xl px-4 xl:px-5 py-2 cursor-pointer transition whitespace-nowrap ${isDark ? "bg-black text-white hover:text-neutral-400" : "bg-white text-black hover:text-gray-400"
                 }`}
             >

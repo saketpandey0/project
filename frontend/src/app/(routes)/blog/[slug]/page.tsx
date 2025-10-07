@@ -17,30 +17,59 @@ interface BlogPost {
   tags: string[];
   image?: string;
   createdAt: string;
+  slug: string;
 }
 
 export default function BlogDetailPage() {
   const params = useParams();
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchBlog();
+    if (params.slug) {
+      fetchBlog();
+    }
   }, [params.slug]);
 
   const fetchBlog = async () => {
+    setLoading(true);
+    setError(null);
+
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blog/${params.slug}`);
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/blog/${params.slug}`
+      );
+
+      if (!response.ok) {
+        if (response.status === 404) {
+          setError('Blog post not found');
+        } else {
+          throw new Error('Failed to fetch blog');
+        }
+        return;
+      }
+
       const data = await response.json();
-      
+
       if (data.success) {
         setBlog(data.data);
+      } else {
+        setError(data.message || 'Failed to load blog post');
       }
     } catch (error) {
       console.error('Error fetching blog:', error);
+      setError('Failed to load blog post. Please try again later.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const calculateReadTime = (content: string) => {
+    if (!content) return 1;
+    const wordsPerMinute = 200;
+    const words = content.trim().split(/\s+/).length;
+    return Math.max(1, Math.ceil(words / wordsPerMinute));
   };
 
   if (loading) {
@@ -51,33 +80,37 @@ export default function BlogDetailPage() {
     );
   }
 
-  if (!blog) {
+  if (error || !blog) {
     return (
       <div className="min-h-screen bg-black">
         <Navbar />
         <div className="container mx-auto px-6 py-20 text-center">
-          <h1 className="text-4xl text-white mb-4">Post Not Found</h1>
-          <Link href="/blog" className="text-emerald-500 hover:underline">
+          <h1 className="text-4xl text-white mb-4">
+            {error || 'Post Not Found'}
+          </h1>
+          <p className="text-gray-400 mb-6">
+            The blog post you're looking for doesn't exist or has been removed.
+          </p>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-white bg-zinc-900 hover:bg-zinc-800 px-6 py-3 rounded-full transition"
+          >
+            <ArrowLeft className="w-4 h-4" />
             Back to Blog
           </Link>
         </div>
+        <Footer />
       </div>
     );
   }
-
-  const calculateReadTime = (content: string) => {
-    const wordsPerMinute = 200;
-    const words = content.split(' ').length;
-    return Math.ceil(words / wordsPerMinute);
-  };
 
   return (
     <div className="min-h-screen bg-black">
       <Navbar />
 
       <article className="container mx-auto px-6 sm:px-10 md:px-20 lg:px-36 py-20">
-        <Link 
-          href="/blog" 
+        <Link
+          href="/blog"
           className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -128,11 +161,14 @@ export default function BlogDetailPage() {
           )}
 
           <div className="prose prose-invert prose-lg max-w-none">
-            {blog.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-gray-300 text-lg leading-relaxed mb-6">
-                {paragraph}
-              </p>
-            ))}
+            {blog.content.split('\n\n').map((paragraph, index) => {
+              if (!paragraph.trim()) return null;
+              return (
+                <p key={index} className="text-gray-300 text-lg leading-relaxed mb-6">
+                  {paragraph}
+                </p>
+              );
+            })}
           </div>
 
           {blog.tags && blog.tags.length > 0 && (
@@ -140,7 +176,7 @@ export default function BlogDetailPage() {
               <h3 className="text-white font-medium mb-4">Tags</h3>
               <div className="flex flex-wrap gap-2">
                 {blog.tags.map((tag, index) => (
-                  <Badge key={index} variant="subtle">
+                  <Badge key={index} variant="subtle" className=" bg-white">
                     {tag}
                   </Badge>
                 ))}

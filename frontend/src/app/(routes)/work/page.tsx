@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer"
-import { ParallaxScroll } from "@/components/llScroll";
+import { ParallaxScroll } from "@/components/home/llScroll";
 
 const Work = () => {
 

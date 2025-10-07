@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import BlogCard from "@/components/blogCard";
+import BlogCard from "@/components/blog/BlogCard";
 
 
 const Blog = () => {

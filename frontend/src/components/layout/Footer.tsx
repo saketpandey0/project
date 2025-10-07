@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white border border-gray-800 rounded-t-4xl">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="flex justify-between items-start mb-20">
+        <div className="flex md:flex-col justify-between items-start mb-20">
           <h2 className="text-3xl md:text-4xl font-light max-w-2xl leading-tight">
             Transforming vision into reality.
           </h2>
