@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
 
 interface BlogPost {
   title: string;
@@ -27,43 +28,32 @@ export default function BlogDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (params.slug) {
-      fetchBlog();
-    }
+    if (!params.slug) return;
+
+    const fetchBlog = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/blog/${params.slug}`);
+        if (!response.ok) {
+          if (response.status === 404) setError('Blog post not found');
+          else throw new Error('Failed to fetch blog');
+          return;
+        }
+        const data = await response.json();
+        if (data.success) setBlog(data.data);
+        else setError(data.message || 'Failed to load blog post');
+      } catch (error) {
+        console.error('Error fetching blog:', error);
+        setError('Failed to load blog post. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlog();
   }, [params.slug]);
 
-  const fetchBlog = async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/blog/${params.slug}`
-      );
-
-      if (!response.ok) {
-        if (response.status === 404) {
-          setError('Blog post not found');
-        } else {
-          throw new Error('Failed to fetch blog');
-        }
-        return;
-      }
-
-      const data = await response.json();
-
-      if (data.success) {
-        setBlog(data.data);
-      } else {
-        setError(data.message || 'Failed to load blog post');
-      }
-    } catch (error) {
-      console.error('Error fetching blog:', error);
-      setError('Failed to load blog post. Please try again later.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const calculateReadTime = (content: string) => {
     if (!content) return 1;
@@ -89,7 +79,7 @@ export default function BlogDetailPage() {
             {error || 'Post Not Found'}
           </h1>
           <p className="text-gray-400 mb-6">
-            The blog post you're looking for doesn't exist or has been removed.
+            The blog post you&apos;re looking for doesn&apos;t exist or has been removed.
           </p>
           <Link
             href="/blog"
@@ -152,9 +142,11 @@ export default function BlogDetailPage() {
 
           {blog.image && (
             <div className="mb-12 rounded-lg overflow-hidden">
-              <img
+              <Image
                 src={blog.image}
                 alt={blog.title}
+                width={1200}   // or desired width
+                height={600}   // or desired height
                 className="w-full h-[400px] md:h-[600px] object-cover"
               />
             </div>

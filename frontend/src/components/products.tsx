@@ -1,6 +1,8 @@
 'use client';
 import React from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+
 
 interface Product {
     name: string;
@@ -57,28 +59,7 @@ export default function Products() {
   ];
 
   const carouselRef = React.useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
-  const [canScrollRight, setCanScrollRight] = React.useState(true);
 
-  const checkScrollability = () => {
-    if (carouselRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth);
-    }
-  };
-
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -200, behavior: "smooth" });
-    }
-  };
-
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 200, behavior: "smooth" });
-    }
-  };
 
   return (
     <div className="w-full min-h-screen py-20 bg-background">
@@ -90,7 +71,6 @@ export default function Products() {
         <div className="relative">
           <div
             ref={carouselRef}
-            onScroll={checkScrollability}
             className="flex gap-6 overflow-x-auto scroll-smooth pb-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {products.map((product, index) => (
@@ -103,10 +83,12 @@ export default function Products() {
                 className="flex-shrink-0 w-[420px] md:w-[400px] group cursor-pointer"
               >
                 <div className="relative aspect-[3/4] rounded-lg overflow-hidden bg-muted mb-4">
-                  <img
+                  <Image
                     src={product.image}
                     alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 400px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">

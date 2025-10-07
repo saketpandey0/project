@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
 
 interface BlogCardProps {
   image: string;
@@ -13,9 +14,11 @@ const BlogCard = ({ image, category, readTime, title, tags }: BlogCardProps) => 
   return (
     <Card className="group overflow-hidden border-0 shadow-none cursor-pointer transition-all duration-300 hover:shadow-lg">
       <div className="overflow-hidden rounded-lg">
-        <img
+        <Image
           src={image}
           alt={title}
+          width={1200}   
+          height={600}   
           className="w-full h-[280px] object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>

@@ -38,7 +38,7 @@ export default function BlogEditor({ blog, onClose }: BlogEditorProps) {
         },
         body: JSON.stringify({
           ...formData,
-          tags: formData.tags.split(",").map((tag: any) => tag.trim()),
+          tags: formData.tags.split(",").map((tag) => tag.trim()),
         }),
       });
 

@@ -2,11 +2,11 @@
 import { useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { motion } from "motion/react";
-
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export const ParallaxScroll = () => {
-    const gridRef = useRef<any>(null);
+    const gridRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         container: gridRef,
         offset: ["start start", "end start"],
@@ -73,7 +73,6 @@ export const ParallaxScroll = () => {
 
     const translateFirst = useTransform(scrollYProgress, [0, 1], [0, -200]);
     const translateSecond = useTransform(scrollYProgress, [0, 1], [0, 200]);
-    const translateThird = useTransform(scrollYProgress, [0, 1], [0, -200]);
 
     const two = Math.ceil(images.length / 2);
 
@@ -97,12 +96,13 @@ export const ParallaxScroll = () => {
                             style={{ y: translateFirst }}
                             key={"grid-1" + idx}
                         >
-                            <img
+                            <Image
                                 src={el.src}
                                 className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0"
-                                height="400"
-                                width="400"
-                                alt="thumbnail"
+                                height={400}
+                                width={400}
+                                alt={el.title}
+                                priority
                             />
                             <h1 className="text-black font-bold text-2xl leading-tight py-1 ">{el.title}</h1>
                             <p className="text-neutral-500 text-2xl">{el.subtitle}</p>
@@ -114,7 +114,7 @@ export const ParallaxScroll = () => {
                         <motion.div
                             className="flex flex-col"
                             style={{ y: translateSecond }} key={"grid-2" + idx}>
-                            <img
+                            <Image
                                 src={el.src}
                                 className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0"
                                 height="400"

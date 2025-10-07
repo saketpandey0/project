@@ -53,7 +53,7 @@ export default function ContactSection() {
       setStatus("success");
       setFormData({ name: "",  email: "", message: "" });
       setTimeout(() => setStatus("idle"), 5000);
-    } catch (error) {
+    } catch {
       setStatus("error");
       setErrorMessage("Failed to send message. Please try again.");
     }

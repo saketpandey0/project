@@ -16,7 +16,7 @@ export const Section = ({ children, className = "" }: SectionProps) => {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="min-w-screen mx-auto text-center">
         {children}
       </div>
     </motion.section>

@@ -2,9 +2,9 @@
 
 import { useScroll, useTransform, motion } from "framer-motion"
 import React, { useRef } from "react"
+import Image from "next/image"
 
 export default function EmeraldSection() {
-    const { scrollYProgress } = useScroll()
 
     const colorContainerRef = useRef(null);
     const { scrollYProgress: colorScrollYProgress } = useScroll({
@@ -37,10 +37,12 @@ export default function EmeraldSection() {
                 </div>
 
                 <div className="flex flex-1 max-w-5xl w-full relative overflow-hidden rounded-2xl shadow-lg group">
-                    <img
-                    src="https://cdn.prod.website-files.com/64007488ac2f668174e03bc5/67d2f3e56f18818401a870fc_Whipsaw.jpg"
-                    alt="Whipsaw"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    <Image
+                        src="https://cdn.prod.website-files.com/64007488ac2f668174e03bc5/67d2f3e56f18818401a870fc_Whipsaw.jpg"
+                        alt="Whipsaw"
+                        width={800}
+                        height={600}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                 </div>
             </div>

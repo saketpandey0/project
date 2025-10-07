@@ -22,7 +22,7 @@ export default function AdminDashboard() {
       return;
     }
     fetchBlogs();
-  }, []);
+  }, [router]);
 
   const fetchBlogs = async () => {
     try {

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
 
 export default function AdminLoginPage() {
     const router = useRouter();
@@ -39,7 +38,7 @@ export default function AdminLoginPage() {
         } else {
             setError(data.message || 'Login failed');
         }
-    } catch (error) {
+    } catch {
         setError('An error occurred. Please try again.');
     } finally {
         setLoading(false);

@@ -33,7 +33,6 @@ export const HoverCarousel: React.FC = () => {
     },
   ];
 
-  // Smooth scrolling logic
   useEffect(() => {
     const container = scrollContainerRef.current;
 

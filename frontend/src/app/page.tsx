@@ -42,7 +42,7 @@ export default function Home() {
       </section>
       <ScrollBackground>
         <Section>
-          <EmeraldSection />
+        <EmeraldSection />
         </Section>
       </ScrollBackground>
 

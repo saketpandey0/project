@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { HoverCarousel } from "@/components/home/hoverCarousel";
-import ValueGrid from "@/components/home/valueGrid";
 import BenefitsSection from "@/components/Benifits";
 
 const Careers = () => {
@@ -21,7 +19,6 @@ const Careers = () => {
         </div>
       </section>
 
-      {/* Hero Image */}
       <div className="relative w-full h-[100vh]">
         <Image
           src="https://cdn.prod.website-files.com/64007488ac2f668174e03bc5/6635fd4e87385615246fe0a6__E7A4079-p-2000.jpg"

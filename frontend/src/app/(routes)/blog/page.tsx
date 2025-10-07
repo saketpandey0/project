@@ -27,36 +27,36 @@ export default function BlogPage() {
     const [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
+        const fetchBlogs = async () => {
+            setLoading(true);
+            setError(null);
+            
+            try {
+                const response = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/blog?page=${page}&limit=9&published=true`
+                );
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch blogs');
+                }
+                
+                const data = await response.json();
+    
+                if (data.success) {
+                    setBlogs(data.data);
+                    setTotalPages(data.pagination?.pages || 1);
+                } else {
+                    throw new Error(data.message || 'Failed to load blogs');
+                }
+            } catch (error) {
+                console.error('Error fetching blogs:', error);
+                setError('Failed to load blogs. Please try again later.');
+            } finally {
+                setLoading(false);
+            }
+        };
         fetchBlogs();
     }, [page]); 
-    const fetchBlogs = async () => {
-        setLoading(true);
-        setError(null);
-        
-        try {
-            const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/blog?page=${page}&limit=9&published=true`
-            );
-            
-            if (!response.ok) {
-                throw new Error('Failed to fetch blogs');
-            }
-            
-            const data = await response.json();
-
-            if (data.success) {
-                setBlogs(data.data);
-                setTotalPages(data.pagination?.pages || 1);
-            } else {
-                throw new Error(data.message || 'Failed to load blogs');
-            }
-        } catch (error) {
-            console.error('Error fetching blogs:', error);
-            setError('Failed to load blogs. Please try again later.');
-        } finally {
-            setLoading(false);
-        }
-    };
 
     const calculateReadTime = (content: string) => {
         if (!content) return 1;

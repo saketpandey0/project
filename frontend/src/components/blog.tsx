@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import BlogCard from "@/components/blog/BlogCard";
-
+import Link from 'next/link';
 
 const Blog = () => {
   const blogPosts = [
@@ -36,9 +36,11 @@ const Blog = () => {
             <br />
             breakthroughs and news
           </h1>
-          <Button variant="outline" size="lg" className="rounded-full self-start md:self-auto hover:text-neutral-600/90 hover:shadow-xs shadow-amber-50">
-            View all
-          </Button>
+          <Link href={"/blog"}>
+            <Button variant="outline" size="lg" className="rounded-full self-start md:self-auto hover:text-neutral-600/90 hover:shadow-xs shadow-amber-50">
+              View all
+            </Button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
